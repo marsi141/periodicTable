@@ -10,11 +10,88 @@ body{
     display:grid;
     grid-template-columns: repeat(18, 1fr);
     grid-template-rows: repeat(7, auto) 25px repeat(2, auto);
-    gap: 4px;
+    gap: 5px;
 }
 
 .cell{
-    height: 50px;
-    background-color: #565555;
+    position: relative;
+    height: 60px;
     border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;   
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cell:hover{
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+   
+    cursor: pointer;
+}
+
+.num{
+    font-size: 12px;
+    position: absolute;
+    top: 5px;
+    left: 6px;
+    
+}
+.symbol{
+    font-size: 22px;
+}
+.mass{
+    display: none;
+}
+.name{
+    font-size: 10px;
+    position: absolute;
+    bottom: 5px;
+    font-weight: italic;
+    padding: none;
+}
+
+.alkali{
+    background-color: #F3CCC9;
+}
+
+.alkaline{
+    background-color: #F2DFC8;
+}
+
+.transition{
+    background-color: #C9DAF2;
+}
+
+.post{
+    background-color: #C9F2E6;
+}
+
+.metalloid{
+    background-color: #EBF2C9;
+}
+
+.nonmetal{
+    background-color: #C9F2C9;
+}
+
+.halogen{
+    background-color:  #DDC9F2;
+}
+
+.noble{
+    background-color: #F2C9F0;
+}
+
+.lanthanide{
+    background-color: #C8ECF2;
+}
+
+.actinide{
+    background-color: #F1C9D4;
+}
+
+.unknown{
+    background-color: #dedede;
 }
