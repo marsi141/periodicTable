@@ -11,9 +11,36 @@
 <h1> Periodic Table</h1>
 
 
+<div id="legend">
+    <button class="legend" data-cat="all">All</button>
+    <button class="legend alkali" data-cat="alkali">Alkali Metals</button>
+    <button class="legend alkaline" data-cat="alkaline">Alkaline Earth Metals</button>
+    <button class="legend transition" data-cat="transition">Transition Metals</button>
+    <button class="legend post" data-cat="post">Post-transition Metals</button>
+    <button class="legend metalloid" data-cat="metalloid">Metalloids</button>
+    <button class="legend nonmetal" data-cat="nonmetal">Nonmetals</button>
+    <button class="legend halogen" data-cat="halogen">Halogens</button>
+    <button class="legend noble" data-cat="noble">Noble gas</button>
+    <button class="legend lanthanide" data-cat="lanthanide">Lanthanide</button>
+    <button class="legend actinide" data-cat="actinide">Actinide</button>
+    <button class="legend unknown" data-cat="unknown">Unknown</button>
+</div>
+
 
 
 <div id="table"></div>
+
+<div id="overlay">
+    <div id="popup">
+        <button id="close">X</button>
+        <div id="popup-symbol"></div>
+        <h2 id="popup-name"> </h2>
+        <p id="popup-cat"></p>
+        <p> Atomic Number: <strong id="popup-number"></strong></p>
+        <p> Atomic Mass: <strong id="popup-mass"></strong></p>
+    </div>
+
+</div>
 
 <script src="data.js"></script>
     <script src="script.js"></script>

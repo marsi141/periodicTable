@@ -1,5 +1,6 @@
 h1{
     text-align: center;
+    margin-top: -10px;
 }
 
 body{
@@ -11,24 +12,27 @@ body{
     grid-template-columns: repeat(18, 1fr);
     grid-template-rows: repeat(7, auto) 25px repeat(2, auto);
     gap: 5px;
+    margin-top: 20px;
 }
 
 .cell{
     position: relative;
-    height: 60px;
+    height: 55px;
     border-radius: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: black;   
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: black;  
+    border: 2px solid transparent; 
+    
 }
 
 .cell:hover{
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-   
+    
+    
+   border: 2px solid #000;
     cursor: pointer;
+    
 }
 
 .num{
@@ -94,4 +98,60 @@ body{
 
 .unknown{
     background-color: #dedede;
+}
+
+#legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+button{
+    font-size: 16px;
+}
+.legend{
+    border:none;
+    border-radius: 100px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.cell.dim{
+    opacity: 0.2;
+}
+
+#overlay{
+    display: none;
+    inset: 0;
+    position: fixed;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+}
+#popup{
+    position: relative;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+}
+
+#close{
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: none;
+    font-size:1.5em;
+    cursor: pointer;
+}
+
+.popup-symbol{
+    font-size: 50px;
+    font-weight: bold;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+#overlay.open{
+    display: flex;
 }

@@ -24,10 +24,12 @@ layout.forEach((rowText, rowIndex) => {
 
         const info=elements[symbol];
 
-        if (info){
-            cell.classList.add(info.cat);
-            cell.innerHTML= `<span class="num">${info.n}</span><span class="symbol">${symbol}</span><span class="mass">${info.mass}</span> <span class="name">${info.name}</span>`;
-        }
+            if (info){
+                cell.classList.add(info.cat);
+                cell.innerHTML= `<span class="num">${info.n}</span><span class="symbol">${symbol}</span><span class="mass">${info.mass}</span> <span class="name">${info.name}</span>`;
+            cell.addEventListener("click",()=> openPopup(symbol,info));
+            
+            }
         else{
             cell.textContent=symbol;
             cell.classList.add(symbol==="57-71"? "lanthanide": "actinide");
@@ -39,3 +41,65 @@ layout.forEach((rowText, rowIndex) => {
         }
     });
 });
+
+document.querySelectorAll(".legend").forEach((legend)=>{
+    legend.addEventListener("click", ()=>{
+
+        const selected=legend.dataset.cat;
+
+        document.querySelectorAll(".cell").forEach((cell)=>{
+            if (selected==="all" || cell.classList.contains(selected)){
+                cell.classList.remove("dim");
+            }
+            else{
+                cell.classList.add("dim");
+            }
+        });
+    });
+});
+
+const overlay = document.getElementById("overlay");
+const popupSymbol = document.getElementById("popup-symbol");
+const popupName = document.getElementById("popup-name");
+const popupCat = document.getElementById("popup-cat");
+const popupNumber = document.getElementById("popup-number");
+const popupMass = document.getElementById("popup-mass");
+
+
+const categoryNames={
+    alkali: "Alkali Metal",
+    alkaline: "Alkaline Earth Metal",
+    transition: "Transition Metal",
+    post: "Post-transition Metal",
+    metalloid: "Metalloid",
+    nonmetal: "Nonmetal",
+    halogen: "Halogen", 
+    noble: "Noble Gas",
+    lanthanide: "Lanthanide",
+    actinide: "Actinide",
+    unknown: "Unknown properties"
+};
+
+function openPopup(symbol,info){
+    popupSymbol.textContent=symbol;
+    popupSymbol.className="popup-symbol "+info.cat;
+    popupName.textContent=info.name;
+    popupCat.textContent=categoryNames[info.cat];
+    popupNumber.textContent=info.n;
+    popupMass.textContent=info.mass;
+    overlay.classList.add("open");
+
+
+}
+
+function closePopup(){
+    overlay.classList.remove("open");
+}
+
+document.getElementById("close").addEventListener("click", closePopup);
+
+overlay.addEventListener("click", (e)=>{
+    if (e.target===overlay){
+        closePopup();
+    }
+})
