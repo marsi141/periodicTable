@@ -1,6 +1,6 @@
 h1{
     text-align: center;
-    margin-top: -10px;
+   
 }
 
 body{
@@ -105,15 +105,20 @@ body{
     flex-wrap: wrap;
     gap: 5px;
     margin-bottom: 15px;
+   
 }
 button{
     font-size: 16px;
 }
 .legend{
-    border:none;
+    border: 2px solid transparent;
     border-radius: 100px;
     padding: 5px 10px;
     cursor: pointer;
+}
+
+.legend:hover{
+    border-color: #000;
 }
 
 .cell.dim{
@@ -127,10 +132,11 @@ button{
     background-color: rgba(0,0,0,0.5);
     align-items: center;
     justify-content: center;
+    
 }
 #popup{
     position: relative;
-    background-color: white;
+   
     padding: 20px;
     border-radius: 10px;
     width: 400px;
@@ -144,6 +150,7 @@ button{
     border: none;
     font-size:1.5em;
     cursor: pointer;
+    background: none;
 }
 
 .popup-symbol{
@@ -154,4 +161,60 @@ button{
 }
 #overlay.open{
     display: flex;
+
+}
+
+#head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -30px;
+    
+}
+
+#theme{
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid #aaa;
+
+}
+
+body.dark{
+    background-color: #12141b;
+}
+
+body.dark #theme{
+    background-color: #25283a;
+    color: #e8eaf0;
+}
+
+body.dark h1{
+    color: #e8eaf0;
+}
+
+
+body.dark .cell:hover{
+    border-color: #fff;
+}
+
+body.dark .legend{
+    background-color: #2a2e3d;
+    color: #f1f3f8
+}
+
+body.dark .alkali{ background-color: #7a3a3a;}
+body.dark .alkaline{ background-color: #7a5a30}
+body.dark .transition{ background-color: #2f4f7a}
+body.dark .post{ background-color: #2f6b5c}
+body.dark .metalloid{ background-color: #5f6b2f}
+body.dark .nonmetal{ background-color: #356b35}
+body.dark .halogen{ background-color: #5a3f7a}
+body.dark .noble{ background-color: #7a3a72}
+body.dark .lanthanide{ background-color: #2f6670}
+body.dark .actinide{ background-color: #7a3a52}
+body.dark .unknown{ background-color: #4a4d57}
+
+body.dark .legend:hover{
+    border-color: #fff;
 }

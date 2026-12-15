@@ -64,7 +64,7 @@ const popupName = document.getElementById("popup-name");
 const popupCat = document.getElementById("popup-cat");
 const popupNumber = document.getElementById("popup-number");
 const popupMass = document.getElementById("popup-mass");
-
+const popup=document.getElementById("popup");
 
 const categoryNames={
     alkali: "Alkali Metal",
@@ -82,7 +82,8 @@ const categoryNames={
 
 function openPopup(symbol,info){
     popupSymbol.textContent=symbol;
-    popupSymbol.className="popup-symbol "+info.cat;
+    popup.className=info.cat;
+    popupSymbol.className="popup-symbol ";
     popupName.textContent=info.name;
     popupCat.textContent=categoryNames[info.cat];
     popupNumber.textContent=info.n;
@@ -103,3 +104,11 @@ overlay.addEventListener("click", (e)=>{
         closePopup();
     }
 })
+
+const themeBtn=document.getElementById("theme");
+themeBtn.addEventListener("click",()=>{
+    document.body.classList.toggle("dark");
+
+    const isDark=document.body.classList.contains("dark");
+    themeBtn.textContent= isDark? "☀️ Light": "🌙 Dark";
+});
